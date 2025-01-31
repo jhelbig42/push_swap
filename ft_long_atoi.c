@@ -6,7 +6,7 @@
 /*   By: jhelbig <jhelbig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/05 10:18:59 by jhelbig           #+#    #+#             */
-/*   Updated: 2025/01/31 11:34:09 by jhelbig          ###   ########.fr       */
+/*   Updated: 2025/01/31 15:51:48 by jhelbig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 static int	spaces(char *str, int i);
 static int	is_number(char *str, int i);
+static void value_within_range(long value);
 
 //arbitrary amount of whitespace allowed
 //single sign allowed

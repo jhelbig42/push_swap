@@ -6,7 +6,7 @@
 /*   By: jhelbig <jhelbig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 10:16:22 by jhelbig           #+#    #+#             */
-/*   Updated: 2025/01/31 11:10:19 by jhelbig          ###   ########.fr       */
+/*   Updated: 2025/01/31 15:54:53 by jhelbig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	ft_node_add_back(t_node **stack, t_node *new)
 	last->next = new;
 }
 
-void	create_stack(t_node **stack, char **argv)
+t_node	*create_stack(t_node **stack, char **argv)
 {
 	int		value;
 	int		i;
@@ -63,6 +63,7 @@ void	create_stack(t_node **stack, char **argv)
 		ft_node_add_back(stack, new);
 		i++;
 	}
+	return(*stack);
 }
 
 

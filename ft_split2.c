@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_split.c                                         :+:      :+:    :+:   */
+/*   ft_split2.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jhelbig <jhelbig@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: jhelbig <jhelbig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 10:21:46 by jhelbig           #+#    #+#             */
-/*   Updated: 2024/11/22 14:09:23 by jhelbig          ###   ########.fr       */
+/*   Updated: 2025/01/31 16:12:05 by jhelbig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "libft/libft.h"
 
 static int	count_words(char const *s, char c)
 {
@@ -54,7 +54,7 @@ char	**free_previous(char **split, int i)
 	return (NULL);
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split(char const *s, char limiter)
 {
 	char	**split;
 	int		word_count;
@@ -63,20 +63,20 @@ char	**ft_split(char const *s, char c)
 
 	if (!s)
 		return (NULL);
-	word_count = count_words(s, c);
-	split = (char **)malloc(sizeof(char *) * (word_count + 1));
+	word_count = count_words(s, limiter);
+	split = (char **)malloc(sizeof(char *) * (word_count + 2));
 	if (!split)
 		return (NULL);
-	i = 0;
-	while (i < word_count)
+	split[0] = NULL;
+	i = 1;
+	while (i < word_count + 1)
 	{
-		while (*s == c)
+		while (*s == limiter)
 			s++;
-		word_len = find_word_len(s, c);
+		word_len = find_word_len(s, limiter);
 		split[i] = ft_substr(s, 0, word_len);
-		if (!split[i])
+		if (!split[i++])
 			return (free_previous(split, i));
-		i++;
 		s = s + word_len;
 	}
 	split[i] = NULL;
