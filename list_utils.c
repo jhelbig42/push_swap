@@ -1,1 +1,54 @@
+#include "push_swap.h"
 
+t_node	*ft_new_node(int value)
+{
+	t_node	*new;
+
+	new = (t_node *)malloc(sizeof(t_node) * 1);
+	if (!new)
+		return (NULL);
+	new->value = value;
+	new->next = NULL;
+	return (new);
+}
+t_node	*ft_last_node(t_node *stack)
+{
+	if (stack == NULL)
+		return (NULL);
+	while (stack->next != NULL)
+		stack = stack->next;
+	return (stack);
+}
+
+void	ft_node_add_back(t_node **stack, t_node *new)
+{
+	t_node	*last;
+
+	if (*stack == NULL)
+	{
+		*stack = new;
+		return ;
+	}
+	last = ft_last_node(*stack);
+	last->next = new;
+}
+int	ft_stack_size (t_node *lst)
+{
+	int		len;
+	t_node	*current;
+
+	len = 0;
+	current = lst;
+	while (current != NULL)
+	{
+		len++;
+		current = current->next;
+	}
+	return (len);
+}
+
+void	ft_stack_add_front(t_node **list, t_node *new)
+{
+	new->next = *list;
+	*list = new;
+}
