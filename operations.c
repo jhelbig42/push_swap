@@ -9,7 +9,7 @@ void    swap(t_node **stack)
         return ;
     tmp_2nd = (*stack)->next;
     (*stack)->next = (*stack)->next->next;
-    ft_stack_add_front(stack, tmp_2nd);
+    ft_node_add_front(stack, tmp_2nd);
     return ;
 }
 //rotate
@@ -21,7 +21,7 @@ void    rotate(t_node **stack)
     tmp_1st = *stack;
     *stack = tmp_1st->next;
     tmp_1st->next = NULL;
-    ft_stack_add_back(stack, tmp_1st);
+    ft_node_add_back(stack, tmp_1st);
 }
 //reverse rotate - get last and add to front
 // next of second last is NULL then
@@ -32,11 +32,12 @@ void    reverse_rotate(t_node **stack)
 
     if (ft_stack_size(*stack) < 2)
         return ;
+    tmp = *stack;
     while (tmp->next != NULL && tmp->next->next != NULL)
         tmp = tmp->next;
     last = tmp->next;
     tmp->next = NULL;
-    ft_stack_add_front(stack, last);
+    ft_node_add_front(stack, last);
 }
 //push
 void    push(t_node **from, t_node **to)
@@ -46,5 +47,5 @@ void    push(t_node **from, t_node **to)
     pushed = *from;
     pushed->next = NULL;
     *from = (*from)->next;
-    ft_stack_add_front(to, pushed);
+    ft_node_add_front(to, pushed);
 }

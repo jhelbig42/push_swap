@@ -26,18 +26,24 @@ void    wrong_input(void);
 //atoi
 int	ft_long_atoi(const char *nptr);
 
+//sort3.c
+void    sort3(t_node **stack);
+
 //is_sorted.c
 bool    is_sorted(t_node **a);
 
 //create_stack.c
 t_node	*create_stack(t_node **stack, char **argv);
 
+//clean_up
+void    free_stack(t_node **stack);
+
 //list_utils.c
 t_node	*ft_new_node(int value);
 t_node	*ft_last_node(t_node *stack);
 void	ft_node_add_back(t_node **stack, t_node *new);
 int     ft_stack_size (t_node *lst);
-void	ft_stack_add_front(t_node **list, t_node *new);
+void	ft_node_add_front(t_node **list, t_node *new);
 
 //operations.c
 void    swap (t_node **stack);

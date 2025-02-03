@@ -47,7 +47,7 @@ int	ft_stack_size (t_node *lst)
 	return (len);
 }
 
-void	ft_stack_add_front(t_node **list, t_node *new)
+void	ft_node_add_front(t_node **list, t_node *new)
 {
 	new->next = *list;
 	*list = new;

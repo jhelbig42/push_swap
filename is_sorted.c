@@ -2,11 +2,14 @@
 
 bool    is_sorted(t_node **a)
 {
-    while (*a && (*a)->next)
+    t_node  *head;
+
+    head = *a;
+    while (head && head->next)
     {
-        if ((*a)->value > (*a)->next->value)
+        if (head->value > head->next->value)
             return (no);
-        *a = (*a)->next;
+        head = head->next;
     }
     return (yes);
 }

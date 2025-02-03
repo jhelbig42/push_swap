@@ -6,7 +6,7 @@
 #    By: jhelbig <jhelbig@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/07 14:46:57 by jhelbig           #+#    #+#              #
-#    Updated: 2025/01/31 15:56:54 by jhelbig          ###   ########.fr        #
+#    Updated: 2025/02/03 11:52:00 by jhelbig          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,11 @@ SRC = create_stack.c \
 		ft_long_atoi.c \
 		ft_split2.c \
 		list_utils.c \
-		push_swap.c 
+		push_swap.c \
+		operations.c \
+		is_sorted.c \
+		clean_up.c \
+		sort3.c
 
 OBJS = $(SRC:%.c=%.o)
 
