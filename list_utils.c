@@ -8,6 +8,9 @@ t_node	*ft_new_node(int value)
 	if (!new)
 		return (NULL);
 	new->value = value;
+	new->moves_to_top = 0;
+	new->push_price = 0;
+	new->target = NULL;
 	new->next = NULL;
 	return (new);
 }

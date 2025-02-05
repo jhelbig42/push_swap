@@ -2,6 +2,6 @@
 
 void    wrong_input(void)
 {
-   ft_printf("wrong input given\n must be just numeric input, no duplicate numbers, values above INT_MIN and below INT_MAX\n");
+   ft_putstr_fd("Error\n", 2);
    exit(EXIT_FAILURE);
 }

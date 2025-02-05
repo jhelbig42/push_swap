@@ -14,11 +14,16 @@
 typedef struct s_node
 {
     int             value;
-    int             final_position;
-    int             current_position;
+    int             moves_to_top;
+    int             push_price;
+    bool            cheapest;
+    struct s_node   *target;
     struct s_node   *next;
 
 } t_node;
+
+//test_print
+void    test_print(t_node **a, t_node **b);
 
 // errors.c
 void    wrong_input(void);
@@ -57,5 +62,21 @@ void    push(t_node **from, t_node **to, char print);
 void ss(t_node **a, t_node **b);
 void rr(t_node **a, t_node **b);
 void rrr(t_node **a, t_node **b);
+
+//push_swap.c
+void    push_swap(t_node **a, t_node **b);
+t_node  *set_nodes(t_node **a, t_node **b);
+void    move(t_node **a, t_node **b, t_node *cheapest);
+
+//push_swap_moves.c
+void    single_moves(t_node **a, t_node **b, t_node *cheapest);
+void    double_moves(t_node **a, t_node **b, t_node *cheapest);
+
+//push_swap_utils.c
+void    set_moves_to_top(t_node **stack);
+void    find_and_set_target(t_node **a, t_node **b);
+t_node  *find_smallest(t_node **stack);
+void    set_push_price(t_node **stack);
+t_node    *find_cheapest(t_node **stack);
 
 #endif

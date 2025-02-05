@@ -51,8 +51,8 @@ void    push(t_node **from, t_node **to, char print)
     t_node  *pushed;
 
     pushed = *from;
-    pushed->next = NULL;
     *from = (*from)->next;
+    pushed->next = NULL;
     ft_node_add_front(to, pushed);
     if (print == 'a' || print == 'b')
         ft_printf("p%c\n", print);
