@@ -2,32 +2,29 @@
 
 void    sort3(t_node **stack)
 {
-    t_node  *tmp;
-
-    tmp = *stack;
-    if (tmp->value < tmp->next->value)
+    if ((*stack)->value < (*stack)->next->value)
     {
-        if (tmp->value < tmp->next->next->value)
+        if ((*stack)->value < (*stack)->next->next->value)
         {
-            swap(stack);
-            rotate(stack);
+            swap(stack,'a');
+            rotate(stack, 'a');
         }
         else
-            reverse_rotate(stack);
+            reverse_rotate(stack, 'a');
     }
     else
     {
-        if(tmp->next->value < tmp->next->next->value)
+        if((*stack)->next->value < (*stack)->next->next->value)
         {
-            if (tmp->value > tmp->next->next->value)
-                rotate(stack);
+            if ((*stack)->value > (*stack)->next->next->value)
+                rotate(stack, 'a');
             else
-                swap(stack);
+                swap(stack, 'a');
         }
         else
         {
-            rotate(stack);
-            swap(stack);
+            rotate(stack, 'a');
+            swap(stack, 'a');
         }
     }
 }

@@ -6,7 +6,7 @@
 /*   By: jhelbig <jhelbig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 10:21:46 by jhelbig           #+#    #+#             */
-/*   Updated: 2025/01/31 16:12:05 by jhelbig          ###   ########.fr       */
+/*   Updated: 2025/02/04 12:48:05 by jhelbig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ char	**ft_split(char const *s, char limiter)
 	split = (char **)malloc(sizeof(char *) * (word_count + 2));
 	if (!split)
 		return (NULL);
-	split[0] = NULL;
+	split[0] = "y";
 	i = 1;
 	while (i < word_count + 1)
 	{

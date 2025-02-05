@@ -6,7 +6,7 @@
 #    By: jhelbig <jhelbig@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/07 14:46:57 by jhelbig           #+#    #+#              #
-#    Updated: 2025/02/03 11:52:00 by jhelbig          ###   ########.fr        #
+#    Updated: 2025/02/04 12:44:21 by jhelbig          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,7 @@ SRC = create_stack.c \
 		list_utils.c \
 		push_swap.c \
 		operations.c \
+		operations2.c \
 		is_sorted.c \
 		clean_up.c \
 		sort3.c

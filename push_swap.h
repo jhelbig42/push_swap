@@ -34,9 +34,11 @@ bool    is_sorted(t_node **a);
 
 //create_stack.c
 t_node	*create_stack(t_node **stack, char **argv);
+void	check_double_entry(t_node **stack);
 
 //clean_up
 void    free_stack(t_node **stack);
+void    clean_up_main(t_node **a, t_node **b, char **argv);
 
 //list_utils.c
 t_node	*ft_new_node(int value);
@@ -46,9 +48,14 @@ int     ft_stack_size (t_node *lst);
 void	ft_node_add_front(t_node **list, t_node *new);
 
 //operations.c
-void    swap (t_node **stack);
-void    rotate(t_node **stack);
-void    reverse_rotate(t_node **stack);
-void    push(t_node **from, t_node **to);
+void    swap (t_node **stack, char print);
+void    rotate(t_node **stack, char print);
+void    reverse_rotate(t_node **stack, char print);
+void    push(t_node **from, t_node **to, char print);
+
+//operations2.c
+void ss(t_node **a, t_node **b);
+void rr(t_node **a, t_node **b);
+void rrr(t_node **a, t_node **b);
 
 #endif
