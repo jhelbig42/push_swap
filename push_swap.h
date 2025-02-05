@@ -25,11 +25,8 @@ typedef struct s_node
 //test_print
 void    test_print(t_node **a, t_node **b);
 
-// errors.c
-void    wrong_input(void);
-
 //atoi
-int	ft_long_atoi(const char *nptr);
+int	ft_long_atoi(const char *nptr, char** argv, t_node **stack);
 
 //sort3.c
 void    sort3(t_node **stack);
@@ -39,11 +36,13 @@ bool    is_sorted(t_node **a);
 
 //create_stack.c
 t_node	*create_stack(t_node **stack, char **argv);
-void	check_double_entry(t_node **stack);
+void	check_double_entry(t_node **stack, char **argv);
 
 //clean_up
+void    wrong_input(char** argv, t_node **stack);
 void    free_stack(t_node **stack);
 void    clean_up_main(t_node **a, t_node **b, char **argv);
+void    free_argv(char** argv);
 
 //list_utils.c
 t_node	*ft_new_node(int value);

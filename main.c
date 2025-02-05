@@ -49,7 +49,7 @@ int main(int argc, char **argv)
         }
     }
     else
-        ft_putstr_fd("Error\n", 2);
+        return (0);
     //test_print(&a, &b);
     clean_up_main(&a, &b, argv);
 }

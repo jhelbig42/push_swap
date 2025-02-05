@@ -11,13 +11,10 @@ void    free_stack(t_node **stack)
         free(tmp);
     }
 }
-
-void    clean_up_main(t_node **a, t_node **b, char **argv)
+void    free_argv(char** argv)
 {
-    int     i;
+    int i;
 
-    free_stack(a);
-    free_stack(b);
     i = 1;
     if (argv[0][0] == 'y')
     {
@@ -28,4 +25,17 @@ void    clean_up_main(t_node **a, t_node **b, char **argv)
         }
         free(argv);
     }
+}
+void    clean_up_main(t_node **a, t_node **b, char **argv)
+{
+    free_stack(a);
+    free_stack(b);
+    free_argv(argv);
+}
+void    wrong_input(char** argv, t_node **stack)
+{
+    free_stack(stack);
+    free_argv(argv);
+    ft_putstr_fd("Error\n", 2);
+    exit(EXIT_FAILURE);
 }
