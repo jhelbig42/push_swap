@@ -29,6 +29,7 @@ void    single_moves(t_node **a, t_node **b, t_node *cheapest)
         }
     }
 }
+
 void    double_moves(t_node **a, t_node **b, t_node *cheapest)
 {
     if (cheapest->moves_to_top >= 0 && cheapest->target->moves_to_top >= 0)
