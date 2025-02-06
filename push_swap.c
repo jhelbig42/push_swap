@@ -11,6 +11,7 @@ void    push_swap(t_node **a, t_node **b)
         push(a, b, 'b');
     sort3(a);
     set_nodes(a, b);
+    //ft_printf("after sort3:\n");
     //test_print(a, b);
     while(*b)
     {
@@ -29,7 +30,10 @@ void    push_swap(t_node **a, t_node **b)
         if (smallest_a->moves_to_top > 0)
             rotate(a, 'a');
         else if (smallest_a->moves_to_top < 0)
-            reverse_rotate(a, 'a');    
+        {
+            reverse_rotate(a, 'a');
+            smallest_a->moves_to_top++;    
+        }
     }
     //test_print(a, b);
 }

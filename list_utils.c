@@ -52,6 +52,11 @@ int	ft_stack_size (t_node *lst)
 
 void	ft_node_add_front(t_node **list, t_node *new)
 {
-	new->next = *list;
-	*list = new;
+	if (*list == NULL)
+		*list = new;
+	else
+	{
+		new->next = *list;
+		*list = new;
+	}
 }
