@@ -51,7 +51,7 @@ t_node    *set_nodes(t_node **a, t_node **b)
 }
 void    move(t_node **a, t_node **b, t_node *cheapest)
 {
-    //double_moves(a, b, cheapest);
+    double_moves(a, b, cheapest);
     single_moves(a, b, cheapest);
     push(b, a, 'a');   
 }
