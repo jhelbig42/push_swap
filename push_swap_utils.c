@@ -23,20 +23,20 @@ void    set_push_price(t_node **stack)
     while (tmp)
     {
         if (tmp->moves_to_top >= 0 && tmp->target->moves_to_top >= 0)
-        {    // dann ist es die groessere beider Zahlen
+        {
             if (tmp->moves_to_top > tmp->target->moves_to_top)
                 tmp->push_price = tmp->moves_to_top;
             else
                 tmp->push_price = tmp->target->moves_to_top;
         }
         else if (tmp->moves_to_top <= 0 && tmp->target->moves_to_top <= 0)
-        {    // dann ist es die der Betrag der kleineren beider Zahlen
+        {
             if (tmp->moves_to_top < tmp->target->moves_to_top)
                 tmp->push_price = (-1) * (tmp->moves_to_top);
             else
                 tmp->push_price = (-1) * (tmp->target->moves_to_top);
         }
-        else// eine drueber und eine drunter - dann ist es die Summe der Betraege
+        else
             tmp->push_price = abs(tmp->moves_to_top) + abs(tmp->target->moves_to_top); 
         tmp = tmp->next;
     }
@@ -63,7 +63,7 @@ void    find_and_set_target(t_node **a, t_node **b)
     t_node *tmp_a;
     t_node  *tmp_b;
     int     target_value;
-    //wir gehen durch komplett a durch
+    
     tmp_b = *b;
     while(tmp_b)
     {
@@ -71,7 +71,6 @@ void    find_and_set_target(t_node **a, t_node **b)
         target_value = INT_MAX;
         while (tmp_a)
         {
-            //wir suchen den kleinsten der Werte, die gr0esser sind als b->value
             if (tmp_a->value > tmp_b->value && tmp_a->value < target_value)
             {
                 tmp_b->target = tmp_a;
@@ -79,13 +78,10 @@ void    find_and_set_target(t_node **a, t_node **b)
             }
             tmp_a = tmp_a->next;
         }
-        // wenn wir keinen groesseren Wert gefunden haben, suchen wir den allgemein kleinsten
         if (target_value == INT_MAX)
             tmp_b->target = find_smallest(a);
         tmp_b = tmp_b->next;
     }
-    //suchen den kleinsten groeseren Value
-    //oder: generell den kleinsten, falls es keinen groesseren Value gibt
 }
 
 void    set_moves_to_top(t_node **stack)

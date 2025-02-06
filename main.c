@@ -1,5 +1,5 @@
 #include "push_swap.h"
-
+/*
 void    test_print(t_node **a, t_node **b)
 {
     //testing
@@ -24,6 +24,7 @@ void    test_print(t_node **a, t_node **b)
         test_b = test_b->next;
     }
 }
+*/
 
 int main(int argc, char **argv)
 {
@@ -37,7 +38,6 @@ int main(int argc, char **argv)
         if (argc == 2)
             argv = ft_split(argv[1], ' ');
         a = create_stack(&a, argv);
-        //test_print(&a, &b);
         if (is_sorted(&a) == no)
         {
             if (ft_stack_size(a) == 2)
@@ -50,6 +50,5 @@ int main(int argc, char **argv)
     }
     else
         return (0);
-    //test_print(&a, &b);
     clean_up_main(&a, &b, argv);
 }
