@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   list_utils.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jhelbig <jhelbig@student.42berlin.de>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/06 11:18:28 by jhelbig           #+#    #+#             */
+/*   Updated: 2025/02/06 11:28:43 by jhelbig          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_node	*ft_new_node(int value)
@@ -14,6 +26,7 @@ t_node	*ft_new_node(int value)
 	new->next = NULL;
 	return (new);
 }
+
 t_node	*ft_last_node(t_node *stack)
 {
 	if (stack == NULL)
@@ -35,7 +48,8 @@ void	ft_node_add_back(t_node **stack, t_node *new)
 	last = ft_last_node(*stack);
 	last->next = new;
 }
-int	ft_stack_size (t_node *lst)
+
+int	ft_stack_size(t_node *lst)
 {
 	int		len;
 	t_node	*current;

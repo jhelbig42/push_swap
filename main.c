@@ -1,54 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jhelbig <jhelbig@student.42berlin.de>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/06 11:18:50 by jhelbig           #+#    #+#             */
+/*   Updated: 2025/02/06 13:05:09 by jhelbig          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
-/*
-void    test_print(t_node **a, t_node **b)
+
+int	main(int argc, char **argv)
 {
-    //testing
-    ft_printf("len_a: %d\n", ft_stack_size(*a));
-    t_node *test_a;
-    test_a = *a;
-    while(test_a)
-    {
-        ft_printf("a - value: %d - price: %d\n", test_a->value, test_a->moves_to_top);
-        test_a = test_a->next;
-    }
+	t_node	*a;
+	t_node	*b;
 
-    ft_printf("len_b: %d\n", ft_stack_size(*b));
-    t_node *test_b;
-    test_b = *b;
-    while(test_b)
-    {
-        ft_printf("b - value: %d - moves_to_top: %d - push_price: %d\n", 
-                        test_b->value, 
-                        test_b->moves_to_top,
-                        test_b->push_price);
-        test_b = test_b->next;
-    }
-}
-*/
-
-int main(int argc, char **argv)
-{
-    t_node  *a;
-    t_node  *b;
-
-    a = NULL;
-    b = NULL;
-    if (argc >= 2)
-    {
-        if (argc == 2)
-            argv = ft_split(argv[1], ' ');
-        a = create_stack(&a, argv);
-        if (is_sorted(&a) == no)
-        {
-            if (ft_stack_size(a) == 2)
-                swap(&a, 'a');
-            else if (ft_stack_size(a) == 3)
-                sort3(&a);
-            else
-                push_swap(&a, &b);
-        }
-    }
-    else
-        return (0);
-    clean_up_main(&a, &b, argv);
+	a = NULL;
+	b = NULL;
+	if (argc >= 2)
+	{
+		if (argc == 2)
+			argv = ft_split(argv[1], ' ');
+		a = create_stack(&a, argv);
+		if (is_sorted(&a) == NO)
+		{
+			if (ft_stack_size(a) == 2)
+				swap(&a, 'a');
+			else if (ft_stack_size(a) == 3)
+				sort3(&a);
+			else
+				push_swap(&a, &b);
+		}
+	}
+	else
+		return (0);
+	clean_up_main(&a, &b, argv);
 }

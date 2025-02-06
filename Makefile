@@ -6,14 +6,13 @@
 #    By: jhelbig <jhelbig@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/07 14:46:57 by jhelbig           #+#    #+#              #
-#    Updated: 2025/02/06 10:54:06 by jhelbig          ###   ########.fr        #
+#    Updated: 2025/02/06 11:05:15 by jhelbig          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
 
 SRC = create_stack.c \
-		errors.c \
 		ft_long_atoi.c \
 		ft_split2.c \
 		list_utils.c \

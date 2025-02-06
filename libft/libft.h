@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jhelbig <jhelbig@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: jhelbig <jhelbig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/12 10:29:50 by jhelbig           #+#    #+#             */
-/*   Updated: 2024/11/22 13:57:52 by jhelbig          ###   ########.fr       */
+/*   Updated: 2025/02/06 13:24:47 by jhelbig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,13 +73,11 @@ void	ft_lstclear(t_list **lst, void (*del)(void *));
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
 //printf functions
-int	print_char(int c);
-int	ft_printf(const char *format, ...);
-int	print_number_base(long long nbr, char *base, int base_len);
-int	print_ull_base(unsigned long long nbr, char *base, int base_len);
-int	print_pointer(void *pointer);
-int	print_str(char *str);
-
-
+int		print_char(int c);
+int		ft_printf(const char *format, ...);
+int		print_number_base(long long nbr, char *base, int base_len);
+int		print_ull_base(unsigned long long nbr, char *base, int base_len);
+int		print_pointer(void *pointer);
+int		print_str(char *str);
 
 #endif
